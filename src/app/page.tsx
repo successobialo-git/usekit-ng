@@ -7,7 +7,7 @@ import AdSenseUnit from "@/components/AdSenseUnit";
 import {tools} from "@/lib/tools";
 import {getBrowserSupabase} from "@/lib/supabase-browser";
 
-const phrases=["easier","for Small Businesses","for Freelancers","for Creators","for Students"];
+const phrases=["easier"," for Small Businesses"," for Freelancers"," for Creators"," for Students"];
 const order=["qr-code-generator","image-compressor","invoice-generator","quotation-generator","cv-generator","whatsapp-link-generator"];
 const photos:Record<string,string>={
  "qr-code-generator":"https://images.pexels.com/photos/3943951/pexels-photo-3943951.jpeg?auto=compress&cs=tinysrgb&w=1200",
@@ -75,7 +75,7 @@ export default function Home(){
  return <main className="site-shell">
   <section className="center-hero home-hero home-hero-v2">
     <div className="hero-copy">
-      <h1><span className="hero-intro-line">Make everyday work feel</span><span className="hero-changing-line"><em className="hero-changing">{typed}<span className="type-cursor" aria-hidden="true">|</span><span className="hero-typing-period">.</span></em></span></h1>
+      <h1><span className="hero-intro-line">Make everyday work feel </span><em className="hero-changing" aria-live="polite">{typed}<span className="type-cursor" aria-hidden="true">|</span></em></h1>
       <p>Invoicing, CVs, QR codes &amp; image tools — free, right on your homepage.</p>
       <div className="hero-cta-stack">
         <a className="button-blue hero-primary" href="/workspace">Open workspace - No sign up needed <span className="hero-sparkle"><Sparkles size={16} fill="currentColor" strokeWidth={2.2}/></span></a>
