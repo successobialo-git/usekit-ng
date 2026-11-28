@@ -2213,9 +2213,9 @@ button:focus-visible,a:focus-visible,[role="tab"]:focus-visible{outline-color:#e
 .home-hero-v2 .hero-float-icon{display:grid!important;place-items:center!important;flex:0 0 38px!important;width:38px!important;height:38px!important;border-radius:11px!important;background:#fff0f0!important;color:#E53935!important}
 .home-hero-v2 .hero-paid{margin-left:auto!important;color:#18864b!important;font-size:11px!important;font-weight:700!important;white-space:nowrap!important}
 .home-hero-v2 .hero-float-invoice{top:0!important;right:0!important;transform:rotate(-3deg)!important;animation:usekit-hero-float 4s ease-in-out infinite!important;animation-delay:0s!important}
-.home-hero-v2 .hero-float-qr{top:112px!important;right:22px!important;transform:rotate(4deg)!important;animation:usekit-hero-float 4s ease-in-out infinite!important;animation-delay:.5s!important}
-.home-hero-v2 .hero-float-cv{top:224px!important;right:-4px!important;transform:rotate(-2deg)!important;animation:usekit-hero-float 4s ease-in-out infinite!important;animation-delay:1s!important}
-.home-hero-v2 .hero-float-image{top:336px!important;right:22px!important;transform:rotate(3deg)!important;animation:usekit-hero-float 4s ease-in-out infinite!important;animation-delay:1.5s!important}
+.home-hero-v2 .hero-float-qr{top:82px!important;right:22px!important;transform:rotate(4deg)!important;animation:usekit-hero-float 4s ease-in-out infinite!important;animation-delay:.5s!important}
+.home-hero-v2 .hero-float-cv{top:164px!important;right:-4px!important;transform:rotate(-2deg)!important;animation:usekit-hero-float 4s ease-in-out infinite!important;animation-delay:1s!important}
+.home-hero-v2 .hero-float-image{top:246px!important;right:22px!important;transform:rotate(3deg)!important;animation:usekit-hero-float 4s ease-in-out infinite!important;animation-delay:1.5s!important}
 @keyframes usekit-hero-float{0%,100%{translate:0 0}50%{translate:0 -8px}}
 @media(max-width:1100px){.home-hero-v2 .hero-floating-cards{display:none!important}.home-hero-v2 .hero-copy{width:100%!important;max-width:760px!important;margin:0 auto!important}.home-hero-v2{justify-content:center!important}}
 @media(max-width:650px){
