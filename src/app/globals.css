@@ -2180,26 +2180,13 @@ button:focus-visible,a:focus-visible,[role="tab"]:focus-visible{outline-color:#e
  .mobile-menu-toggle{margin-left:auto!important}
 }
 
-/* Keep the homepage headline to two lines on narrow screens without changing desktop styling. */
-@media (max-width: 650px) {
-  .home-hero h1 {
-    font-size: clamp(30px, 8vw, 40px) !important;
-    letter-spacing: -0.07em !important;
-    line-height: 1.02 !important;
-  }
-}
-
-/* Desktop headline: keep the rotating phrase on the second line, never a third. */
+/* Preserve the reference headline sizing while keeping its second line together. */
 @media (min-width: 651px) {
   .home-hero h1 {
-    max-width: 1120px !important;
-    font-size: clamp(42px, 5.2vw, 64px) !important;
-    line-height: 1.02 !important;
-    letter-spacing: -0.06em !important;
+    max-width: 1200px !important;
   }
-  .home-hero h1 .hero-changing {
+  .home-hero h1 .hero-typing-line {
     display: inline-block !important;
     white-space: nowrap !important;
-    max-width: none !important;
   }
 }
