@@ -2185,8 +2185,11 @@ button:focus-visible,a:focus-visible,[role="tab"]:focus-visible{outline-color:#e
   .home-hero h1 {
     max-width: 1200px !important;
   }
+  .home-hero h1 .hero-line-one,
   .home-hero h1 .hero-typing-line {
-    display: inline-block !important;
+    display: block !important;
+  }
+  .home-hero h1 .hero-typing-line {
     white-space: nowrap !important;
   }
 }
