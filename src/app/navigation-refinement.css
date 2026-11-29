@@ -330,3 +330,75 @@ input[type=range]::-webkit-progress-value{background:#e92b50!important}
     height: 190px !important;
   }
 }
+
+
+/* Correct the desktop header position without changing its existing styling. */
+@media (min-width: 761px) {
+  .site-header .nav-wrap {
+    position: relative !important;
+  }
+  .site-header .nav-wrap > nav {
+    position: absolute !important;
+    left: auto !important;
+    right: 0 !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    margin: 0 !important;
+  }
+}
+
+/* Visible, softly layered pink-and-white waves on the homepage hero only. */
+.center-hero.home-hero {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+  background: linear-gradient(180deg, #fff 0%, #fff 40%, #fffafb 72%, #fff3f6 100%) !important;
+}
+.center-hero.home-hero::before {
+  content: "" !important;
+  position: absolute !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  left: -9% !important;
+  right: -9% !important;
+  top: 61% !important;
+  bottom: -22% !important;
+  border-radius: 52% 48% 0 0 / 17% 23% 0 0 !important;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(233,43,80,.15) 0%, rgba(233,43,80,.08) 34%, transparent 72%),
+    linear-gradient(180deg, rgba(255,255,255,.98) 0%, rgba(255,247,249,.97) 48%, #fff0f4 100%) !important;
+  box-shadow: 0 -10px 22px rgba(233,43,80,.075), 0 -2px 5px rgba(255,255,255,.95) !important;
+  transform: rotate(-2deg) !important;
+}
+.center-hero.home-hero::after {
+  content: "" !important;
+  position: absolute !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  top: -105px !important;
+  left: -112px !important;
+  width: 330px !important;
+  height: 225px !important;
+  border-radius: 0 0 78% 0 / 0 0 84% 0 !important;
+  background: linear-gradient(145deg, rgba(233,43,80,.16) 0%, rgba(255,225,232,.11) 54%, rgba(255,255,255,0) 100%) !important;
+  box-shadow: 12px 12px 26px rgba(233,43,80,.035) !important;
+  transform: rotate(-5deg) !important;
+}
+.center-hero.home-hero > * {
+  position: relative !important;
+  z-index: 1 !important;
+}
+@media (max-width: 760px) {
+  .center-hero.home-hero::before {
+    left: -24% !important;
+    right: -24% !important;
+    top: 68% !important;
+    bottom: -12% !important;
+  }
+  .center-hero.home-hero::after {
+    top: -132px !important;
+    left: -148px !important;
+    width: 270px !important;
+    height: 190px !important;
+  }
+}
