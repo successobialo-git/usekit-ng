@@ -263,3 +263,14 @@ input[type=range]::-webkit-progress-value{background:#e92b50!important}
     display: none !important;
   }
 }
+
+
+/* Align the desktop navigation tab to the right with the same outer margin as the logo tab. */
+@media (min-width: 761px) {
+  .site-header .nav-wrap > nav {
+    left: auto !important;
+    right: 24px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+  }
+}
