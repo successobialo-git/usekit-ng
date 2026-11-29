@@ -2173,7 +2173,7 @@ button:focus-visible,a:focus-visible,[role="tab"]:focus-visible{outline-color:#e
 
 /* Requested small homepage-only refinements on the 413b688 reference baseline. */
 .home-hero h1{font-weight:850!important}
-.home-hero h1 .hero-changing{font-weight:850!important;color:inherit!important}
+.home-hero h1 .hero-changing{font-weight:850!important;color:#e92b50!important}
 @media(max-width:650px){
  .site-header .nav-wrap>.nav-cta{display:none!important}
  .site-header .nav-wrap{justify-content:space-between!important}
