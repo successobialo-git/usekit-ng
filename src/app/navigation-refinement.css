@@ -586,3 +586,18 @@ input[type=range]::-webkit-progress-value{background:#e92b50!important}
 .site-header .nav-wrap > .brand img {
   filter: brightness(0) invert(1) !important;
 }
+
+
+/* Balance the navigation tab's visual padding with the logo tab. */
+@media (min-width: 761px) {
+  .site-header .nav-wrap > nav {
+    height: 46px !important;
+    padding: 6px 8px !important;
+    box-sizing: border-box !important;
+  }
+  .site-header .nav-wrap > nav .nav-tab {
+    min-height: 34px !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+}
