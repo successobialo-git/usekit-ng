@@ -307,3 +307,65 @@
     padding:13px 14px!important;
   }
 }
+
+
+/* CV support surfaces outside the step form use the same studio palette. */
+.workspace-v2-tool .cv-target-role,
+.workspace-v2-tool .cv-saved-section,
+.workspace-v2-tool .cv-suggestion-panel,
+.workspace-v2-tool .cv-suggestion-content{
+  background:#29292f!important;
+  color:#f2eff1!important;
+  border:1px solid #3a3941!important;
+  border-radius:14px!important;
+  padding:16px!important;
+}
+.workspace-v2-tool .cv-target-role label,
+.workspace-v2-tool .cv-saved-heading h3,
+.workspace-v2-tool .cv-saved-heading p,
+.workspace-v2-tool .cv-saved-heading span,
+.workspace-v2-tool .cv-saved-card strong,
+.workspace-v2-tool .cv-saved-card small,
+.workspace-v2-tool .cv-suggestion-panel,
+.workspace-v2-tool .cv-suggestion-panel strong{
+  color:#eeeaf0!important;
+}
+.workspace-v2-tool .cv-target-role input{
+  background:#3a3a42!important;
+  color:#f4f1f3!important;
+  border:1px solid #4b4a53!important;
+  border-radius:9px!important;
+}
+.workspace-v2-tool .cv-saved-card{
+  background:#34343b!important;
+  color:#f2eff1!important;
+  border:1px solid #45444c!important;
+  border-radius:12px!important;
+}
+.workspace-v2-tool .cv-saved-card button,
+.workspace-v2-tool .cv-import-trigger,
+.workspace-v2-tool .cv-suggestion-panel button,
+.workspace-v2-tool .cv-suggestion-mobile-toggle{
+  background:#414149!important;
+  color:#f4f1f3!important;
+  border:1px solid #55535c!important;
+  border-radius:9px!important;
+}
+.workspace-v2-tool .cv-import-trigger{border-color:#e92b50!important}
+.workspace-v2-tool .cv-custom-modal,
+.workspace-v2-tool .cv-modal{
+  background:#29292f!important;
+  color:#f2eff1!important;
+  border:1px solid #45444c!important;
+}
+.workspace-v2-tool .cv-modal label,
+.workspace-v2-tool .cv-modal p,
+.workspace-v2-tool .cv-modal h2,
+.workspace-v2-tool .cv-modal strong{color:#eeeaf0!important}
+.workspace-v2-tool .cv-raw-text,
+.workspace-v2-tool .cv-parsed-list{background:#34343b!important;color:#ddd9e0!important}
+.workspace-v2-tool .cv-form .suggestion-action{
+  background:#414149!important;
+  color:#f4f1f3!important;
+  border:1px solid #55535c!important;
+}
