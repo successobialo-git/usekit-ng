@@ -2188,3 +2188,18 @@ button:focus-visible,a:focus-visible,[role="tab"]:focus-visible{outline-color:#e
     line-height: 1.02 !important;
   }
 }
+
+/* Desktop headline: keep the rotating phrase on the second line, never a third. */
+@media (min-width: 651px) {
+  .home-hero h1 {
+    max-width: 1120px !important;
+    font-size: clamp(42px, 5.2vw, 64px) !important;
+    line-height: 1.02 !important;
+    letter-spacing: -0.06em !important;
+  }
+  .home-hero h1 .hero-changing {
+    display: inline-block !important;
+    white-space: nowrap !important;
+    max-width: none !important;
+  }
+}
