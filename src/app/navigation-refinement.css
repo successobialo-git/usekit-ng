@@ -737,3 +737,9 @@ input[type=range]::-webkit-progress-value{background:#e92b50!important}
     stroke: #fff !important;
   }
 }
+
+
+/* Use the primary reddish-pink for the quick-tools section headline emphasis. */
+.quick-tools .quick-tools-heading h2 em {
+  color: #e92b50 !important;
+}
