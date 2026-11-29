@@ -234,3 +234,76 @@
   }
   .workspace-v2-main{background:#1d1d22!important}
 }
+
+
+/* CV wizard progress remains a slim progress track inside its dark step panel. */
+.workspace-v2-tool .cv-step-progress{
+  display:grid!important;
+  grid-template-columns:minmax(120px,auto) minmax(0,1fr)!important;
+  align-items:center!important;
+  gap:18px!important;
+  margin:0 0 18px!important;
+  padding:15px 18px!important;
+  border:1px solid #3a3941!important;
+  border-radius:14px!important;
+  background:#29292f!important;
+  color:#f2eff1!important;
+}
+.workspace-v2-tool .cv-step-progress>div:first-child{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:4px!important;
+}
+.workspace-v2-tool .cv-step-progress strong{color:#f4f1f3!important;font-size:12px!important}
+.workspace-v2-tool .cv-step-progress span{color:#c5c1c7!important;font-size:11px!important}
+.workspace-v2-tool .cv-progress{
+  display:block!important;
+  width:100%!important;
+  height:6px!important;
+  min-height:6px!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:hidden!important;
+  border:0!important;
+  border-radius:99px!important;
+  background:#45444c!important;
+}
+.workspace-v2-tool .cv-progress>span{
+  display:block!important;
+  height:100%!important;
+  border-radius:99px!important;
+  background:#e92b50!important;
+}
+.workspace-v2-tool .cv-form .document-card,
+.workspace-v2-tool .cv-form .cv-custom-card{
+  background:#29292f!important;
+  color:#f2eff1!important;
+}
+.workspace-v2-tool .cv-form .cv-import-trigger,
+.workspace-v2-tool .cv-form .cv-option-list button,
+.workspace-v2-tool .cv-form .cv-raw-text,
+.workspace-v2-tool .cv-form .cv-import-error,
+.workspace-v2-tool .cv-form .cv-import-success{
+  background:#3a3a42!important;
+  color:#eeeaf0!important;
+  border-color:#e92b50!important;
+}
+.workspace-v2-tool .cv-form .cv-option-list span,
+.workspace-v2-tool .cv-form .cv-parsed-list,
+.workspace-v2-tool .cv-form .cv-private-note,
+.workspace-v2-tool .cv-form .cv-import-preview,
+.workspace-v2-tool .cv-form .cv-import-error{
+  color:#c5c1c7!important;
+}
+.workspace-v2-tool .cv-form input[type=range],
+.workspace-v2-tool .document-card input[type=checkbox],
+.workspace-v2-tool .document-card input[type=radio]{
+  accent-color:#e92b50!important;
+}
+@media(max-width:650px){
+  .workspace-v2-tool .cv-step-progress{
+    grid-template-columns:1fr!important;
+    gap:10px!important;
+    padding:13px 14px!important;
+  }
+}
