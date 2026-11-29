@@ -601,3 +601,85 @@ input[type=range]::-webkit-progress-value{background:#e92b50!important}
     padding-right: 20px !important;
   }
 }
+
+
+/* Mobile-only header and homepage hero refinements. Desktop styling remains unchanged. */
+@media (max-width: 760px) {
+  .site-header .nav-wrap > .brand {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    padding: 0 13px !important;
+    border-radius: 999px !important;
+    background: #1a1a1a !important;
+    color: #fff !important;
+  }
+  .site-header .nav-wrap > .brand .brand-word {
+    color: #fff !important;
+  }
+  .site-header .nav-wrap > .brand img {
+    filter: brightness(0) invert(1) !important;
+  }
+  .site-header .nav-wrap > .mobile-menu-toggle {
+    background: #e92b50 !important;
+    background-color: #e92b50 !important;
+    border: 1px solid #e92b50 !important;
+    color: #fff !important;
+    border-radius: 12px !important;
+  }
+  .site-header .nav-wrap > .mobile-menu-toggle span {
+    background: #fff !important;
+  }
+  .site-header .mobile-nav-panel a {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 18px !important;
+  }
+  .site-header .mobile-nav-panel a svg {
+    flex: 0 0 auto !important;
+    width: 19px !important;
+    height: 19px !important;
+    color: #e92b50 !important;
+  }
+
+  .home-hero .hero-title-desktop {
+    display: none !important;
+  }
+  .home-hero .hero-title-mobile {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 0 !important;
+    margin: 0 auto 18px !important;
+    font-size: clamp(27px, 7.4vw, 35px) !important;
+    line-height: 1.08 !important;
+    letter-spacing: -.065em !important;
+    font-weight: 650 !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+  }
+  .home-hero .hero-title-mobile > span {
+    display: block !important;
+    white-space: nowrap !important;
+  }
+  .home-hero .hero-title-mobile .hero-mobile-typing {
+    min-height: 1.12em !important;
+    color: #e92b50 !important;
+  }
+  .home-hero .hero-title-mobile .hero-changing {
+    display: inline-block !important;
+    font-size: .94em !important;
+    line-height: 1.1 !important;
+    letter-spacing: -.045em !important;
+    white-space: nowrap !important;
+  }
+}
+@media (min-width: 761px) {
+  .home-hero .hero-title-mobile {
+    display: none !important;
+  }
+}
