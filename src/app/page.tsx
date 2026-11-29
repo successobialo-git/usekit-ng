@@ -74,7 +74,7 @@ export default function Home(){
  const filtered=ordered.filter(t=>toolControls[t!.slug]!==false&&(t!.name+" "+t!.short+" "+t!.category).toLowerCase().includes(query.toLowerCase()));
  return <main className="site-shell">
   <section className="center-hero home-hero">
-    <h1><span className="hero-line-one">Make everyday work easier</span><span className="hero-typing-line">feel <em className="hero-changing">{typed}<span className="type-cursor">|</span></em>.</span></h1>
+    <h1><span className="hero-line-one">Make everyday work</span><span className="hero-typing-line">feel easier <em className="hero-changing">{typed}<span className="type-cursor">|</span></em>.</span></h1>
     <p><span className="hero-description-desktop">Create invoices and quotations, build a stronger CV, compress images and PDFs, make QR codes and more, all with simple tools designed to help you get things done.</span><span className="hero-description-mobile">Create invoices and quotations, build a stronger CV, compress images and PDFs, and make QR codes.</span></p>
     <div className="center-actions"><a className="button-blue hero-primary" href="/workspace">Get started for free <span><ArrowRight size={19} strokeWidth={3}/></span></a><a className="quiet-link" href="#toolkit">Explore tools</a></div>
     <div className="home-proof" aria-label="Tools for small businesses, freelancers, job seekers, creators and students">
