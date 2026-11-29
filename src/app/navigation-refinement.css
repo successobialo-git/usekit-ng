@@ -601,3 +601,17 @@ input[type=range]::-webkit-progress-value{background:#e92b50!important}
     padding-right: 20px !important;
   }
 }
+
+
+/* Bring the desktop logo and navigation pills together like a compact app header. */
+@media (min-width: 761px) {
+  .site-header .nav-wrap > .brand {
+    left: 24px !important;
+  }
+  .site-header .nav-wrap > nav {
+    left: 205px !important;
+    right: auto !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+  }
+}
