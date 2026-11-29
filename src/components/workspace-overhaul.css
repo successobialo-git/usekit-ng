@@ -84,3 +84,153 @@
 .cv-template-select button{min-height:52px;padding:10px;border-radius:10px;background:#f0f0f2;color:#42444b;font-size:12px}
 .cv-template-select button.chosen{background:#34353b;color:#fff;box-shadow:inset 0 0 0 1px #e92b50}
 @media(max-width:600px){.cv-executive-preview{padding:0 20px 24px}.cv-executive-preview>header{margin:0 -20px 22px;padding:26px 20px 18px}.cv-template-select{grid-template-columns:1fr}}
+
+
+/* Workspace redesign foundation: light navigation rail, dark working canvas. */
+.workspace-v2{
+  background:#f1f0ef!important;
+  color:#f3f1f2!important;
+}
+.workspace-v2-sidebar{
+  background:#f4f3f2!important;
+  border-right:1px solid #e5e2e1!important;
+  color:#29292e!important;
+  padding:28px 15px!important;
+}
+.workspace-v2-label{color:#77747b!important}
+.workspace-v2-sidebar nav button{
+  color:#55535a!important;
+  background:transparent!important;
+}
+.workspace-v2-sidebar nav button svg{color:#e92b50!important}
+.workspace-v2-sidebar nav button small{color:#99959b!important}
+.workspace-v2-sidebar nav button:hover,
+.workspace-v2-sidebar nav button.active{
+  background:#e9e6e6!important;
+  color:#242329!important;
+}
+.workspace-v2-sidebar nav button.active small{color:#77747b!important}
+.workspace-v2-main{
+  background:#1d1d22!important;
+  color:#f2eff1!important;
+  padding:30px clamp(18px,3.4vw,52px) 48px!important;
+}
+.workspace-v2-tool{color:#f2eff1!important}
+.workspace-v2-tool .tool-app-top,
+.workspace-v2-tool .document-topbar,
+.workspace-v2-tool .cv-topbar{
+  background:#29292f!important;
+  color:#f2eff1!important;
+  border:1px solid #38383f!important;
+}
+.workspace-v2-tool .document-card,
+.workspace-v2-tool .cv-custom-card,
+.workspace-v2-tool .cv-preview-panel,
+.workspace-v2-tool .qr-live-preview,
+.workspace-v2-tool .image-preview-card,
+.workspace-v2-tool .document-step-actions,
+.workspace-v2-tool .document-stepper,
+.workspace-v2-tool .cv-progress,
+.workspace-v2-tool .document-columns,
+.workspace-v2-tool .cv-columns{
+  background:#29292f!important;
+  color:#f2eff1!important;
+  border:1px solid #3a3941!important;
+  box-shadow:none!important;
+}
+.workspace-v2-tool .document-card h3,
+.workspace-v2-tool .qr-settings h3,
+.workspace-v2-tool .cv-custom-card h3,
+.workspace-v2-tool .document-card strong,
+.workspace-v2-tool .qr-live-preview strong,
+.workspace-v2-tool .cv-custom-card strong{
+  color:#f4f1f3!important;
+}
+.workspace-v2-tool .document-card p,
+.workspace-v2-tool .document-hint,
+.workspace-v2-tool .field label,
+.workspace-v2-tool .document-card label,
+.workspace-v2-tool .cv-custom-card p,
+.workspace-v2-tool .qr-live-preview>p,
+.workspace-v2-tool .field-hint{
+  color:#c5c1c7!important;
+}
+.workspace-v2-tool .document-card input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),
+.workspace-v2-tool .document-card textarea,
+.workspace-v2-tool .document-card select,
+.workspace-v2-tool .field input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),
+.workspace-v2-tool .field textarea,
+.workspace-v2-tool .field select,
+.workspace-v2-tool .cv-custom-card input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),
+.workspace-v2-tool .cv-custom-card textarea,
+.workspace-v2-tool .cv-custom-card select{
+  background:#3a3a42!important;
+  color:#f4f1f3!important;
+  border:1px solid #4b4a53!important;
+  color-scheme:dark;
+}
+.workspace-v2-tool .document-card input::placeholder,
+.workspace-v2-tool .document-card textarea::placeholder,
+.workspace-v2-tool .field input::placeholder,
+.workspace-v2-tool .field textarea::placeholder,
+.workspace-v2-tool .cv-custom-card input::placeholder,
+.workspace-v2-tool .cv-custom-card textarea::placeholder{
+  color:#aaa6ae!important;
+}
+.workspace-v2-tool .document-card input:focus,
+.workspace-v2-tool .document-card textarea:focus,
+.workspace-v2-tool .document-card select:focus,
+.workspace-v2-tool .field input:focus,
+.workspace-v2-tool .field textarea:focus,
+.workspace-v2-tool .field select:focus,
+.workspace-v2-tool .cv-custom-card input:focus,
+.workspace-v2-tool .cv-custom-card textarea:focus,
+.workspace-v2-tool .cv-custom-card select:focus{
+  outline:2px solid #e92b50!important;
+  outline-offset:1px!important;
+}
+.workspace-v2-tool .hex-control,
+.workspace-v2-tool .suggestion-strip,
+.workspace-v2-tool .line-item-editor,
+.workspace-v2-tool .custom-sections,
+.workspace-v2-tool .document-hint,
+.workspace-v2-tool .image-studio-grid .document-hint{
+  background:#34343b!important;
+  color:#d7d3d9!important;
+  border-color:#45444c!important;
+}
+.workspace-v2-tool .suggestion-strip button,
+.workspace-v2-tool .line-item-head button,
+.workspace-v2-tool .document-add,
+.workspace-v2-tool .suggestion-action{
+  background:#414149!important;
+  color:#f1edf0!important;
+  border:1px solid #55535c!important;
+}
+.workspace-v2-tool .document-next,
+.workspace-v2-tool .tool-app-top>button,
+.workspace-v2-tool .document-topbar>button,
+.workspace-v2-tool .cv-topbar>button,
+.workspace-v2-tool .uk-preview-trigger,
+.workspace-v2-tool .document-export-actions button{
+  background:#e92b50!important;
+  color:#fff!important;
+  border:0!important;
+}
+.workspace-v2-tool .qr-live-paper{
+  background:#fff!important;
+  color:#29292e!important;
+}
+.workspace-v2-tool .document-preview,
+.workspace-v2-tool .cv-paper,
+.workspace-v2-tool .cv-executive-preview{
+  background:#fff!important;
+  color:#29292e!important;
+}
+@media(max-width:900px){
+  .workspace-v2-sidebar{
+    background:#f4f3f2!important;
+    border-bottom:1px solid #e5e2e1!important;
+  }
+  .workspace-v2-main{background:#1d1d22!important}
+}
