@@ -1,13 +1,13 @@
 "use client";
 import Link from "next/link";
 import {useEffect,useRef,useState} from "react";
-import {BriefcaseBusiness,GraduationCap,Palette,Store,UserRound,ArrowLeft,ArrowRight,QrCode,Image as ImageIcon,Receipt,FileUser,MessageCircle,Sparkles} from "lucide-react";
+import {BriefcaseBusiness,GraduationCap,Palette,ArrowRight,Store,UserRound,ArrowLeft,ArrowRight,QrCode,Image as ImageIcon,Receipt,FileUser,MessageCircle} from "lucide-react";
 import QuickToolsPanel from "@/components/QuickToolsPanel";
 import AdSenseUnit from "@/components/AdSenseUnit";
 import {tools} from "@/lib/tools";
 import {getBrowserSupabase} from "@/lib/supabase-browser";
 
-const phrases=["easier"," for Small Businesses"," for Freelancers"," for Creators"," for Students"];
+const phrases=["easier","for Small Businesses","for Freelancers","for Creators","for Students"];
 const order=["qr-code-generator","image-compressor","invoice-generator","quotation-generator","cv-generator","whatsapp-link-generator"];
 const photos:Record<string,string>={
  "qr-code-generator":"https://images.pexels.com/photos/3943951/pexels-photo-3943951.jpeg?auto=compress&cs=tinysrgb&w=1200",
@@ -73,40 +73,22 @@ export default function Home(){
  const ordered=order.map(s=>tools.find(t=>t.slug===s)).filter(Boolean);
  const filtered=ordered.filter(t=>toolControls[t!.slug]!==false&&(t!.name+" "+t!.short+" "+t!.category).toLowerCase().includes(query.toLowerCase()));
  return <main className="site-shell">
-  <section className="center-hero home-hero home-hero-v2">
-    <div className="hero-copy">
-      <h1><span className="hero-intro-line">Make everyday work feel </span><em className="hero-changing" aria-live="polite">{typed}<span className="type-cursor" aria-hidden="true">|</span></em></h1>
-      <p>Invoicing, CVs, QR codes &amp; image tools — free, right on your homepage.</p>
-      <div className="hero-cta-stack">
-        <a className="button-blue hero-primary" href="/workspace">Open workspace - No sign up needed <span className="hero-sparkle"><Sparkles size={16} fill="currentColor" strokeWidth={2.2}/></span></a>
-        <span className="hero-helper">No sign up needed • Save only if you want</span>
-        <a className="quiet-link hero-explore-link" href="#tools">Explore tools ↓</a>
-      </div>
-      <div className="home-proof hero-audience" aria-label="Tools for different everyday users">
-        <div>
-          <span><Store size={17} fill="currentColor" strokeWidth={2}/>Small businesses</span>
-          <span><BriefcaseBusiness size={17} fill="currentColor" strokeWidth={2}/>Freelancers</span>
-          <span><Palette size={17} fill="currentColor" strokeWidth={2}/>Content creators</span>
-          <span><GraduationCap size={18} fill="currentColor" strokeWidth={2}/>Job seekers</span>
-          <span><UserRound size={17} fill="currentColor" strokeWidth={2}/>Everyday users</span>
-        </div>
-      </div>
-    </div>
-    <div className="hero-floating-cards" aria-label="Examples of things you can create with UseKit">
-      <div className="hero-float-card hero-float-invoice"><div className="hero-float-icon"><Receipt size={19}/></div><div><strong>Invoice #1024</strong><b>$450</b></div><span className="hero-paid">Paid ✓</span></div>
-      <div className="hero-float-card hero-float-qr"><div className="hero-float-icon"><QrCode size={21}/></div><div><strong>QR Code Generated</strong><small>Ready to share</small></div></div>
-      <div className="hero-float-card hero-float-cv"><div className="hero-float-icon"><FileUser size={20}/></div><div><strong>CV - Sarah J.</strong><small>Downloaded PDF</small></div></div>
-      <div className="hero-float-card hero-float-image"><div className="hero-float-icon"><ImageIcon size={20}/></div><div><strong>Image Resized</strong><small>2.4MB → 300KB</small></div></div>
+  <section className="center-hero home-hero">
+    <h1><span className="hero-line-one">Make everyday</span> <span className="hero-line-two">work feel</span> <em className="hero-changing">{typed}<span className="type-cursor">|</span></em></h1>
+    <p><span className="hero-description-desktop">Create invoices and quotations, build a stronger CV, compress images and PDFs, make QR codes and more, all with simple tools designed to help you get things done.</span><span className="hero-description-mobile">Create invoices and quotations, build a stronger CV, compress images and PDFs, and make QR codes.</span></p>
+    <div className="center-actions"><a className="button-blue hero-primary" href="/workspace">Get started for free <span><ArrowRight size={19} strokeWidth={3}/></span></a><a className="quiet-link" href="#toolkit">Explore tools</a></div>
+    <div className="home-proof" aria-label="Tools for small businesses, freelancers, job seekers, creators and students">
+      <div><span><Store size={17} strokeWidth={1.7}/>Small businesses</span><span><BriefcaseBusiness size={17} strokeWidth={1.7}/>Freelancers</span><span><UserRound size={17} strokeWidth={1.7}/>Job seekers</span><span><Palette size={17} strokeWidth={1.7}/>Creators</span><span><GraduationCap size={18} strokeWidth={1.7}/>Students</span></div>
     </div>
   </section>
   <QuickToolsPanel/>
-  <section className="toolkit-section" id="tools"><div className="toolkit-heading"><div><span className="section-kicker">ALL TOOLS</span><h2>Find your tool.<br/><em>Find your flow.</em></h2></div><div className="toolkit-intro"><p>Practical tools for business, work and everyday life. Choose what you need and get moving.</p><label className="search-control"><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search all tools" aria-label="Search tools"/></label></div></div>
+  <section className="toolkit-section" id="toolkit"><div className="toolkit-heading"><div><span className="section-kicker">ALL TOOLS</span><h2>Find your tool.<br/><em>Find your flow.</em></h2></div><div className="toolkit-intro"><p>Practical tools for business, work and everyday life. Choose what you need and get moving.</p><label className="search-control"><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search all tools" aria-label="Search tools"/></label></div></div>
    <div className="photo-tool-carousel-shell"><div className="photo-tool-carousel" ref={carouselRef} aria-label="Browse UseKit tools"><div className="photo-tool-track">{[0,1].map(copy=>filtered.map((tool,index)=><article className="photo-tool-card" key={`${copy}-${tool!.slug}`} aria-hidden={copy===1?true:undefined}><div className="photo-tool-image"><img src={photos[tool!.slug]} alt="" loading={index>2?"lazy":"eager"}/><span className="photo-tool-shade"/><span className="photo-tool-icon">{tool!.slug==="qr-code-generator"?<QrCode/>:tool!.slug==="image-compressor"?<ImageIcon/>:tool!.slug==="cv-generator"?<FileUser/>:tool!.slug==="whatsapp-link-generator"?<MessageCircle/>:<Receipt/>}</span></div><div className="photo-tool-meta"><span className="tool-number">0{index+1}</span><span className="tool-category">{tool!.tag}</span></div><div className="photo-tool-copy"><h3>{tool!.name}</h3><p>{tool!.short}</p><Link className="photo-tool-action" href={"/tools/"+tool!.slug} tabIndex={copy===1?-1:undefined}>Open tool</Link></div></article>))}</div></div><div className="photo-tool-carousel-controls"><button type="button" className="photo-tool-arrow photo-tool-arrow-left" aria-label="Previous tools" onClick={()=>moveTools(-1)}><ArrowLeft size={18}/></button><button type="button" className="photo-tool-arrow photo-tool-arrow-right" aria-label="Next tools" onClick={()=>moveTools(1)}><ArrowRight size={18}/></button></div></div>
    {filtered.length===0&&<p className="no-tools">No tools match that search. Try another word.</p>}
    <p className="toolkit-footer"><span>{filtered.length} PRACTICAL TOOLS</span></p>
   </section>
   <AdSenseUnit placement="home"/>
-  <section className="feature-split"><article className="feature-dark"><span className="mini-label">BUILT FOR REAL EVERYDAY WORK</span><h2>Business-ready.<br/><em>Life-friendly.</em></h2><p>For freelancers, growing businesses and job seekers, UseKit brings practical tools together in one simple workspace.</p><div className="feature-tabs"><Link href="/#tools">For business owners</Link><Link href="/#tools">For professionals</Link><Link href="/#tools">For job seekers</Link></div><div className="dark-feature-bottom"><span>THE USEKIT PROMISE</span><strong>Useful by design.<br/>Simple to finish.</strong><Link href="/about">About UseKit</Link></div></article><article className="feature-portrait"><div className="lady-image"/><div className="portrait-wash"/><div className="portrait-copy"><span>MADE FOR YOUR NEXT MOVE</span><h3>Good work<br/>deserves good tools.</h3></div><div className="portrait-pills"><span>Free to use</span><span>Works on mobile</span></div></article></section>
+  <section className="feature-split"><article className="feature-dark"><span className="mini-label">BUILT FOR REAL EVERYDAY WORK</span><h2>Business-ready.<br/><em>Life-friendly.</em></h2><p>For freelancers, growing businesses and job seekers, UseKit brings practical tools together in one simple workspace.</p><div className="feature-tabs"><Link href="/#toolkit">For business owners</Link><Link href="/#toolkit">For professionals</Link><Link href="/#toolkit">For job seekers</Link></div><div className="dark-feature-bottom"><span>THE USEKIT PROMISE</span><strong>Useful by design.<br/>Simple to finish.</strong><Link href="/about">About UseKit</Link></div></article><article className="feature-portrait"><div className="lady-image"/><div className="portrait-wash"/><div className="portrait-copy"><span>MADE FOR YOUR NEXT MOVE</span><h3>Good work<br/>deserves good tools.</h3></div><div className="portrait-pills"><span>Free to use</span><span>Works on mobile</span></div></article></section>
   <section className="home-about-intro" aria-labelledby="home-about-title">
     <div className="home-about-copy">
       <span className="section-kicker">A LITTLE ABOUT USEKIT</span>
