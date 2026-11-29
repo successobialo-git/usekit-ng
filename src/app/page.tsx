@@ -7,7 +7,7 @@ import AdSenseUnit from "@/components/AdSenseUnit";
 import {tools} from "@/lib/tools";
 import {getBrowserSupabase} from "@/lib/supabase-browser";
 
-const phrases=["easier","for Small Businesses","for Freelancers","for Creators","for Students"];
+const phrases=["for Small Businesses","for Freelancers","for Creators","for Students"];
 const order=["qr-code-generator","image-compressor","invoice-generator","quotation-generator","cv-generator","whatsapp-link-generator"];
 const photos:Record<string,string>={
  "qr-code-generator":"https://images.pexels.com/photos/3943951/pexels-photo-3943951.jpeg?auto=compress&cs=tinysrgb&w=1200",
@@ -74,7 +74,7 @@ export default function Home(){
  const filtered=ordered.filter(t=>toolControls[t!.slug]!==false&&(t!.name+" "+t!.short+" "+t!.category).toLowerCase().includes(query.toLowerCase()));
  return <main className="site-shell">
   <section className="center-hero home-hero">
-    <h1><span className="hero-line-one">Make everyday</span> <span className="hero-line-two">work feel</span> <em className="hero-changing">{typed}<span className="type-cursor">|</span></em></h1>
+    <h1>Make everyday work feel <em className="hero-changing">{typed}<span className="type-cursor">|</span></em>.</h1>
     <p><span className="hero-description-desktop">Create invoices and quotations, build a stronger CV, compress images and PDFs, make QR codes and more, all with simple tools designed to help you get things done.</span><span className="hero-description-mobile">Create invoices and quotations, build a stronger CV, compress images and PDFs, and make QR codes.</span></p>
     <div className="center-actions"><a className="button-blue hero-primary" href="/workspace">Get started for free <span><ArrowRight size={19} strokeWidth={3}/></span></a><a className="quiet-link" href="#toolkit">Explore tools</a></div>
     <div className="home-proof" aria-label="Tools for small businesses, freelancers, job seekers, creators and students">
