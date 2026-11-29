@@ -2179,25 +2179,3 @@ button:focus-visible,a:focus-visible,[role="tab"]:focus-visible{outline-color:#e
  .site-header .nav-wrap{justify-content:space-between!important}
  .mobile-menu-toggle{margin-left:auto!important}
 }
-
-
-/* Homepage headline: static message plus a single-line rotating audience label. */
-.home-hero h1{max-width:1100px!important;margin-left:auto!important;margin-right:auto!important;font-size:clamp(42px,5vw,60px)!important;line-height:1.04!important;letter-spacing:-.055em!important}
-.home-hero h1 .hero-static-copy{display:block!important;white-space:nowrap!important;color:#161616!important}
-.home-hero h1 .hero-changing{display:block!important;width:max-content!important;max-width:100%!important;margin:5px auto 0!important;white-space:nowrap!important;font-size:.72em!important;line-height:1.12!important;letter-spacing:-.045em!important;color:#e92b50!important}
-@media(max-width:650px){
- .home-hero h1{font-size:clamp(31px,8.3vw,43px)!important;line-height:1.04!important;letter-spacing:-.06em!important}
- .home-hero h1 .hero-static-copy{white-space:normal!important;max-width:340px!important;margin:0 auto!important}
- .home-hero h1 .hero-changing{font-size:clamp(19px,5.3vw,25px)!important;line-height:1.15!important;letter-spacing:-.045em!important;margin-top:7px!important}
-}
-
-
-/* Desktop: keep "feel easier" and the rotating audience phrase together on line two. */
-.home-hero h1 .hero-static-line-one{display:block!important;white-space:nowrap!important}
-.home-hero h1 .hero-static-line-two{display:block!important;white-space:nowrap!important;color:#161616!important}
-.home-hero h1 .hero-static-line-two .hero-changing{display:inline!important;width:auto!important;max-width:none!important;margin:0!important;white-space:nowrap!important;font-size:.72em!important;vertical-align:baseline!important;color:#e92b50!important}
-@media(max-width:650px){
- .home-hero h1 .hero-static-line-one{display:block!important;white-space:normal!important}
- .home-hero h1 .hero-static-line-two{display:block!important;white-space:normal!important}
- .home-hero h1 .hero-static-line-two .hero-changing{display:block!important;width:max-content!important;max-width:100%!important;margin:6px auto 0!important;font-size:clamp(19px,5.3vw,25px)!important;white-space:nowrap!important;line-height:1.15!important}
-}
