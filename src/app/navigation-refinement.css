@@ -580,3 +580,9 @@ input[type=range]::-webkit-progress-value{background:#e92b50!important}
     height: 155px !important;
   }
 }
+
+
+/* Header logo mark: render the icon white against its dark pill. */
+.site-header .nav-wrap > .brand img {
+  filter: brightness(0) invert(1) !important;
+}
