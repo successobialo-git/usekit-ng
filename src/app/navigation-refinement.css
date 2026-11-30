@@ -216,3 +216,661 @@ input[type=range]::-webkit-progress-value{background:#e92b50!important}
 
 /* Slightly raise only the UseKit wordmark in the header for optical alignment. */
 .site-header .nav-wrap>.brand .brand-word{transform:translateY(-3px)!important}
+
+
+/* Desktop header: separate dark brand and navigation tabs; no workspace CTA. */
+@media (min-width: 761px) {
+  .site-header .nav-wrap {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 18px !important;
+  }
+  .site-header .nav-wrap > .brand {
+    position: absolute !important;
+    left: 24px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 9px !important;
+    height: 44px !important;
+    padding: 0 16px !important;
+    border-radius: 999px !important;
+    background: #1a1a1a !important;
+  }
+  .site-header .nav-wrap > .brand .brand-word {
+    color: #fff !important;
+  }
+  .site-header .nav-wrap > nav {
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: max-content !important;
+    min-width: 330px !important;
+    height: 44px !important;
+    padding: 5px !important;
+    border-radius: 999px !important;
+    background: #1a1a1a !important;
+  }
+  .site-header .nav-wrap > .nav-cta {
+    display: none !important;
+  }
+}
+
+
+/* Align the desktop navigation tab to the right with the same outer margin as the logo tab. */
+@media (min-width: 761px) {
+  .site-header .nav-wrap > nav {
+    left: auto !important;
+    right: 24px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+  }
+}
+
+
+/* Soft layered hero waves inspired by the supplied reference, using UseKit pink. */
+.center-hero.home-hero {
+  isolation: isolate !important;
+  position: relative !important;
+  overflow: hidden !important;
+  background: linear-gradient(180deg, #fff 0%, #fffafb 57%, #fff5f7 100%) !important;
+}
+.center-hero.home-hero::before {
+  content: "" !important;
+  position: absolute !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  left: -12% !important;
+  right: -12% !important;
+  bottom: -24% !important;
+  height: 62% !important;
+  border-radius: 50% 50% 0 0 / 23% 23% 0 0 !important;
+  background:
+    radial-gradient(115% 75% at 48% 0%, rgba(233,43,80,.15) 0%, rgba(233,43,80,.07) 43%, transparent 72%),
+    linear-gradient(180deg, rgba(255,255,255,.92) 0%, rgba(255,242,245,.82) 58%, rgba(255,248,249,.96) 100%) !important;
+  box-shadow: 0 -12px 30px rgba(233,43,80,.035) !important;
+  transform: rotate(-2deg) !important;
+}
+.center-hero.home-hero::after {
+  content: "" !important;
+  position: absolute !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  top: -104px !important;
+  left: -116px !important;
+  width: 310px !important;
+  height: 205px !important;
+  border-radius: 0 0 72% 0 / 0 0 82% 0 !important;
+  background: linear-gradient(145deg, rgba(233,43,80,.12), rgba(255,220,228,.055) 62%, transparent 100%) !important;
+  transform: rotate(-7deg) !important;
+}
+.center-hero.home-hero > * {
+  position: relative !important;
+  z-index: 1 !important;
+}
+@media (max-width: 650px) {
+  .center-hero.home-hero::before {
+    left: -28% !important;
+    right: -28% !important;
+    bottom: -17% !important;
+    height: 48% !important;
+  }
+  .center-hero.home-hero::after {
+    top: -135px !important;
+    left: -155px !important;
+    width: 260px !important;
+    height: 190px !important;
+  }
+}
+
+
+/* Correct the desktop header position without changing its existing styling. */
+@media (min-width: 761px) {
+  .site-header .nav-wrap {
+    position: relative !important;
+  }
+  .site-header .nav-wrap > nav {
+    position: absolute !important;
+    left: auto !important;
+    right: 0 !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    margin: 0 !important;
+  }
+}
+
+/* Visible, softly layered pink-and-white waves on the homepage hero only. */
+.center-hero.home-hero {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+  background: linear-gradient(180deg, #fff 0%, #fff 40%, #fffafb 72%, #fff3f6 100%) !important;
+}
+.center-hero.home-hero::before {
+  content: "" !important;
+  position: absolute !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  left: -9% !important;
+  right: -9% !important;
+  top: 61% !important;
+  bottom: -22% !important;
+  border-radius: 52% 48% 0 0 / 17% 23% 0 0 !important;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(233,43,80,.15) 0%, rgba(233,43,80,.08) 34%, transparent 72%),
+    linear-gradient(180deg, rgba(255,255,255,.98) 0%, rgba(255,247,249,.97) 48%, #fff0f4 100%) !important;
+  box-shadow: 0 -10px 22px rgba(233,43,80,.075), 0 -2px 5px rgba(255,255,255,.95) !important;
+  transform: rotate(-2deg) !important;
+}
+.center-hero.home-hero::after {
+  content: "" !important;
+  position: absolute !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  top: -105px !important;
+  left: -112px !important;
+  width: 330px !important;
+  height: 225px !important;
+  border-radius: 0 0 78% 0 / 0 0 84% 0 !important;
+  background: linear-gradient(145deg, rgba(233,43,80,.16) 0%, rgba(255,225,232,.11) 54%, rgba(255,255,255,0) 100%) !important;
+  box-shadow: 12px 12px 26px rgba(233,43,80,.035) !important;
+  transform: rotate(-5deg) !important;
+}
+.center-hero.home-hero > * {
+  position: relative !important;
+  z-index: 1 !important;
+}
+@media (max-width: 760px) {
+  .center-hero.home-hero::before {
+    left: -24% !important;
+    right: -24% !important;
+    top: 68% !important;
+    bottom: -12% !important;
+  }
+  .center-hero.home-hero::after {
+    top: -132px !important;
+    left: -148px !important;
+    width: 270px !important;
+    height: 190px !important;
+  }
+}
+
+
+/* Refined flowing hero backdrop: white layered waves with a restrained UseKit-pink lower ribbon. */
+.center-hero.home-hero {
+  background-color: #fff !important;
+  background-image: linear-gradient(180deg, #fff 0%, #fff 48%, #fff7f9 100%) !important;
+}
+.center-hero.home-hero::before {
+  left: 0 !important;
+  right: 0 !important;
+  top: 30% !important;
+  bottom: 0 !important;
+  height: auto !important;
+  border-radius: 0 !important;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201600%20620%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22base%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23fff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fff1f4%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22pink%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%22.98%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23fff5f7%22%20stop-opacity%3D%22.98%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ffe8ee%22%20stop-opacity%3D%22.95%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22ribbon%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f7c5d0%22%20stop-opacity%3D%22.2%22%2F%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23e92b50%22%20stop-opacity%3D%22.3%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f7c5d0%22%20stop-opacity%3D%22.22%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20fill%3D%22url(%23base)%22%20d%3D%22M0%200H1600V620H0Z%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M0%20235C210%20270%20380%20320%20610%20338C890%20360%201170%20300%201600%20260V620H0Z%22%2F%3E%3Cpath%20fill%3D%22url(%23pink)%22%20d%3D%22M0%20360C230%20315%20390%20360%20610%20405C900%20465%201190%20400%201600%20345V620H0Z%22%2F%3E%3Cpath%20d%3D%22M0%20360C230%20315%20390%20360%20610%20405C900%20465%201190%20400%201600%20345%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2215%22%20opacity%3D%22.95%22%2F%3E%3Cpath%20d%3D%22M0%20425C245%20390%20405%20430%20635%20465C915%20510%201215%20455%201600%20405%22%20fill%3D%22none%22%20stroke%3D%22url(%23ribbon)%22%20stroke-width%3D%2217%22%20opacity%3D%22.85%22%2F%3E%3Cpath%20fill%3D%22%23ffeef2%22%20opacity%3D%22.8%22%20d%3D%22M0%20455C245%20415%20420%20465%20650%20500C930%20545%201230%20490%201600%20440V620H0Z%22%2F%3E%3C%2Fsvg%3E") !important;
+  background-size: 100% 100% !important;
+  background-position: center bottom !important;
+  background-repeat: no-repeat !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+.center-hero.home-hero::after {
+  top: -118px !important;
+  left: -126px !important;
+  width: 300px !important;
+  height: 205px !important;
+  border-radius: 0 0 78% 0 / 0 0 84% 0 !important;
+  background: linear-gradient(145deg, rgba(233,43,80,.13) 0%, rgba(255,225,232,.09) 58%, rgba(255,255,255,0) 100%) !important;
+  box-shadow: 10px 12px 25px rgba(233,43,80,.035) !important;
+  transform: rotate(-5deg) !important;
+}
+@media (max-width: 760px) {
+  .center-hero.home-hero::before {
+    top: 42% !important;
+    bottom: 0 !important;
+    background-size: auto 100% !important;
+    background-position: center bottom !important;
+  }
+  .center-hero.home-hero::after {
+    top: -142px !important;
+    left: -154px !important;
+    width: 260px !important;
+    height: 180px !important;
+  }
+}
+
+
+/* Final reference-matched wave treatment: soft grey-white upper field and flowing white/pink ribbons below. */
+.center-hero.home-hero {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+  background: linear-gradient(180deg, #f7f7f8 0%, #fff 42%, #fff 100%) !important;
+}
+.center-hero.home-hero::before {
+  content: "" !important;
+  position: absolute !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  left: 0 !important;
+  right: 0 !important;
+  top: 32% !important;
+  bottom: 0 !important;
+  height: auto !important;
+  border-radius: 0 !important;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20626%20354%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22sky%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f5f5f7%22%2F%3E%3Cstop%20offset%3D%22.68%22%20stop-color%3D%22%23e9e9ed%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f4f4f5%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22whiteWave%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23fdfdfe%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e9eaed%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22pinkWave%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff%22%2F%3E%3Cstop%20offset%3D%22.35%22%20stop-color%3D%22%23fff8fa%22%2F%3E%3Cstop%20offset%3D%22.72%22%20stop-color%3D%22%23f7dce3%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e9aebd%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22pinkEdge%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f7dce3%22%20stop-opacity%3D%22.2%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23e92b50%22%20stop-opacity%3D%22.7%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d91f49%22%20stop-opacity%3D%22.9%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22626%22%20height%3D%22354%22%20fill%3D%22url(%23sky)%22%2F%3E%3Cpath%20d%3D%22M0%20170%20C115%20185%20230%20211%20350%20225%20C465%20238%20550%20239%20626%20230%20L626%20354%20L0%20354Z%22%20fill%3D%22url(%23whiteWave)%22%2F%3E%3Cpath%20d%3D%22M0%20245%20C105%20232%20175%20243%20250%20265%20C330%20289%20414%20300%20493%20282%20C550%20268%20592%20250%20626%20259%20L626%20354%20L0%20354Z%22%20fill%3D%22url(%23pinkWave)%22%2F%3E%3Cpath%20d%3D%22M0%20245%20C105%20232%20175%20243%20250%20265%20C330%20289%20414%20300%20493%20282%20C550%20268%20592%20250%20626%20259%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20opacity%3D%22.95%22%2F%3E%3Cpath%20d%3D%22M0%20292%20C110%20270%20183%20276%20260%20294%20C337%20312%20415%20323%20492%20305%20C552%20291%20592%20276%20626%20280%22%20fill%3D%22none%22%20stroke%3D%22url(%23pinkEdge)%22%20stroke-width%3D%2212%22%20opacity%3D%22.68%22%2F%3E%3Cpath%20d%3D%22M0%20305%20C110%20282%20180%20286%20260%20303%20C338%20322%20418%20333%20497%20316%20C552%20304%20594%20292%20626%20295%20L626%20354%20L0%20354Z%22%20fill%3D%22%23f8e5e9%22%20opacity%3D%22.9%22%2F%3E%3Cpath%20d%3D%22M0%20170%20C115%20185%20230%20211%20350%20225%20C465%20238%20550%20239%20626%20230%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%22.95%22%2F%3E%3C%2Fsvg%3E") !important;
+  background-size: 100% 100% !important;
+  background-position: center bottom !important;
+  background-repeat: no-repeat !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+.center-hero.home-hero::after {
+  content: "" !important;
+  position: absolute !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  top: -92px !important;
+  left: -105px !important;
+  width: 260px !important;
+  height: 175px !important;
+  border-radius: 0 0 78% 0 / 0 0 84% 0 !important;
+  background: linear-gradient(145deg, rgba(233,43,80,.10) 0%, rgba(255,225,232,.055) 58%, rgba(255,255,255,0) 100%) !important;
+  box-shadow: 8px 10px 22px rgba(233,43,80,.025) !important;
+  transform: rotate(-5deg) !important;
+}
+.center-hero.home-hero > * {
+  position: relative !important;
+  z-index: 1 !important;
+}
+@media (max-width: 760px) {
+  .center-hero.home-hero::before {
+    top: 43% !important;
+    background-size: auto 100% !important;
+    background-position: center bottom !important;
+  }
+  .center-hero.home-hero::after {
+    top: -112px !important;
+    left: -128px !important;
+    width: 220px !important;
+    height: 155px !important;
+  }
+}
+
+
+/* Stronger reference-accurate wave composition: visible white folds and a soft pink lower ribbon. */
+.center-hero.home-hero {
+  background: #f5f5f7 !important;
+  isolation: isolate !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+.center-hero.home-hero::before {
+  content: "" !important;
+  position: absolute !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  inset: 0 !important;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201600%20650%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f3f3f5%22%2F%3E%3Cstop%20offset%3D%22.48%22%20stop-color%3D%22%23f8f8fa%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fff%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22w1%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff%22%2F%3E%3Cstop%20offset%3D%22.6%22%20stop-color%3D%22%23fdfdfe%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ececf0%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22w2%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23fff9fa%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f7e7eb%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22pink%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%22.2%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f7dce3%22%20stop-opacity%3D%22.3%22%2F%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%23e92b50%22%20stop-opacity%3D%22.42%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e92b50%22%20stop-opacity%3D%22.58%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%221600%22%20height%3D%22650%22%20fill%3D%22url(%23bg)%22%2F%3E%3Cpath%20d%3D%22M0%20275%20C210%20310%20395%20365%20650%20382%20C930%20402%201245%20360%201600%20310%20L1600%20650%20L0%20650Z%22%20fill%3D%22url(%23w1)%22%2F%3E%3Cpath%20d%3D%22M0%20390%20C205%20350%20365%20375%20555%20430%20C790%20500%201035%20505%201245%20440%20C1395%20395%201505%20365%201600%20380%20L1600%20650%20L0%20650Z%22%20fill%3D%22url(%23w2)%22%2F%3E%3Cpath%20d%3D%22M0%20390%20C205%20350%20365%20375%20555%20430%20C790%20500%201035%20505%201245%20440%20C1395%20395%201505%20365%201600%20380%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2212%22%20opacity%3D%22.98%22%2F%3E%3Cpath%20d%3D%22M0%20485%20C220%20438%20390%20458%20580%20510%20C810%20570%201055%20580%201260%20515%20C1410%20468%201515%20440%201600%20450%22%20fill%3D%22none%22%20stroke%3D%22url(%23pink)%22%20stroke-width%3D%2225%22%20opacity%3D%22.8%22%2F%3E%3Cpath%20d%3D%22M0%20520%20C225%20470%20390%20492%20585%20542%20C815%20600%201060%20610%201265%20548%20C1415%20505%201520%20475%201600%20485%20L1600%20650%20L0%20650Z%22%20fill%3D%22%23f8e9ed%22%20opacity%3D%22.92%22%2F%3E%3Cpath%20d%3D%22M0%20275%20C210%20310%20395%20365%20650%20382%20C930%20402%201245%20360%201600%20310%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%20opacity%3D%22.98%22%2F%3E%3C%2Fsvg%3E") center center / 100% 100% no-repeat !important;
+  opacity: 1 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+.center-hero.home-hero::after {
+  content: "" !important;
+  position: absolute !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  top: -62px !important;
+  left: -72px !important;
+  width: 310px !important;
+  height: 205px !important;
+  border-radius: 0 0 76% 0 / 0 0 82% 0 !important;
+  background:
+    radial-gradient(ellipse at 18% 12%, rgba(233,43,80,.17) 0%, rgba(233,43,80,.09) 36%, rgba(255,226,233,.045) 68%, transparent 100%) !important;
+  box-shadow: 12px 14px 30px rgba(233,43,80,.055) !important;
+  transform: rotate(-3deg) !important;
+}
+.center-hero.home-hero > * {
+  position: relative !important;
+  z-index: 1 !important;
+}
+@media (max-width: 760px) {
+  .center-hero.home-hero::before {
+    background-size: auto 100% !important;
+    background-position: center center !important;
+  }
+  .center-hero.home-hero::after {
+    top: -78px !important;
+    left: -90px !important;
+    width: 250px !important;
+    height: 175px !important;
+  }
+}
+
+
+/* Explicit top-left pink corner sweep: place it inside the visible hero, not above its crop. */
+.center-hero.home-hero::after {
+  top: 0 !important;
+  left: 0 !important;
+  width: min(390px, 43vw) !important;
+  height: 205px !important;
+  border-radius: 0 0 92% 0 / 0 0 88% 0 !important;
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(233,43,80,.19) 0%, rgba(233,43,80,.13) 28%, rgba(233,43,80,.065) 58%, transparent 82%),
+    linear-gradient(135deg, rgba(233,43,80,.11) 0%, rgba(255,220,229,.08) 54%, transparent 100%) !important;
+  box-shadow: 14px 18px 32px rgba(233,43,80,.075) !important;
+  transform: none !important;
+}
+@media (max-width: 760px) {
+  .center-hero.home-hero::after {
+    top: 0 !important;
+    left: 0 !important;
+    width: min(285px, 70vw) !important;
+    height: 155px !important;
+  }
+}
+
+
+/* Header logo mark: render the icon white against its dark pill. */
+.site-header .nav-wrap > .brand img {
+  filter: brightness(0) invert(1) !important;
+}
+
+
+/* Balance the navigation tab's visual padding with the logo tab. */
+@media (min-width: 761px) {
+  .site-header .nav-wrap > nav {
+    height: 46px !important;
+    padding: 6px 8px !important;
+    box-sizing: border-box !important;
+  }
+  .site-header .nav-wrap > nav .nav-tab {
+    min-height: 34px !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+}
+
+
+/* Mobile-only header and homepage hero refinements. Desktop styling remains unchanged. */
+@media (max-width: 760px) {
+  .site-header .nav-wrap > .brand {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    padding: 0 13px !important;
+    border-radius: 999px !important;
+    background: #1a1a1a !important;
+    color: #fff !important;
+  }
+  .site-header .nav-wrap > .brand .brand-word {
+    color: #fff !important;
+  }
+  .site-header .nav-wrap > .brand img {
+    filter: brightness(0) invert(1) !important;
+  }
+  .site-header .nav-wrap > .mobile-menu-toggle {
+    background: #e92b50 !important;
+    background-color: #e92b50 !important;
+    border: 1px solid #e92b50 !important;
+    color: #fff !important;
+    border-radius: 12px !important;
+  }
+  .site-header .nav-wrap > .mobile-menu-toggle span {
+    background: #fff !important;
+  }
+  .site-header .mobile-nav-panel a {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 18px !important;
+  }
+  .site-header .mobile-nav-panel a svg {
+    flex: 0 0 auto !important;
+    width: 19px !important;
+    height: 19px !important;
+    color: #e92b50 !important;
+  }
+
+  .home-hero .hero-title-desktop {
+    display: none !important;
+  }
+  .home-hero .hero-title-mobile {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 0 !important;
+    margin: 0 auto 18px !important;
+    font-size: clamp(27px, 7.4vw, 35px) !important;
+    line-height: 1.08 !important;
+    letter-spacing: -.065em !important;
+    font-weight: 650 !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+  }
+  .home-hero .hero-title-mobile > span {
+    display: block !important;
+    white-space: nowrap !important;
+  }
+  .home-hero .hero-title-mobile .hero-mobile-typing {
+    min-height: 1.12em !important;
+    color: #e92b50 !important;
+  }
+  .home-hero .hero-title-mobile .hero-changing {
+    display: inline-block !important;
+    font-size: .94em !important;
+    line-height: 1.1 !important;
+    letter-spacing: -.045em !important;
+    white-space: nowrap !important;
+  }
+}
+@media (min-width: 761px) {
+  .home-hero .hero-title-mobile {
+    display: none !important;
+  }
+}
+
+
+/* Final mobile-only proportion and menu-arrow corrections. */
+@media (max-width: 760px) {
+  .site-header .nav-wrap {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+  .site-header .nav-wrap > .brand {
+    height: 38px !important;
+    min-height: 38px !important;
+    padding: 0 10px !important;
+    gap: 6px !important;
+    margin-left: 0 !important;
+  }
+  .site-header .nav-wrap > .brand img {
+    width: 24px !important;
+    height: 24px !important;
+    flex-basis: 24px !important;
+  }
+  .home-hero .hero-title-mobile {
+    font-size: clamp(34px, 8.8vw, 42px) !important;
+    letter-spacing: -.06em !important;
+    line-height: 1.06 !important;
+    font-weight: 700 !important;
+  }
+  .home-hero .hero-title-mobile > span:not(.hero-mobile-typing) {
+    font-size: 1.04em !important;
+    font-weight: 700 !important;
+  }
+  #mobile-site-menu > a::after {
+    content: none !important;
+    display: none !important;
+  }
+  #mobile-site-menu > a svg {
+    display: grid !important;
+    place-items: center !important;
+    flex: 0 0 29px !important;
+    width: 29px !important;
+    height: 29px !important;
+    padding: 6px !important;
+    box-sizing: border-box !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: #fff !important;
+    color: #202024 !important;
+    stroke: #202024 !important;
+  }
+  #mobile-site-menu > a.is-active svg {
+    background: rgba(255,255,255,.18) !important;
+    color: #fff !important;
+    stroke: #fff !important;
+  }
+}
+
+
+/* Use the primary reddish-pink for the quick-tools section headline emphasis. */
+.quick-tools .quick-tools-heading h2 em {
+  color: #e92b50 !important;
+}
+
+
+/* Desktop header: independent dark logo and navigation tabs with matching outer margins. */
+@media (min-width: 761px) {
+  .site-header {
+    height: 72px !important;
+    padding: 0 clamp(18px, 5vw, 72px) !important;
+    background: #fff !important;
+  }
+  .site-header .nav-wrap {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 20px !important;
+    width: 100% !important;
+    max-width: 1240px !important;
+    height: 72px !important;
+    min-height: 72px !important;
+    margin: 0 auto !important;
+    padding: 0 24px !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  .site-header .nav-wrap > .brand {
+    position: static !important;
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 9px !important;
+    width: max-content !important;
+    min-width: max-content !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    margin: 0 !important;
+    padding: 0 16px !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    background: #1a1a1a !important;
+    transform: none !important;
+  }
+  .site-header .nav-wrap > .brand img {
+    flex: 0 0 28px !important;
+    width: 28px !important;
+    height: 28px !important;
+  }
+  .site-header .nav-wrap > .brand .brand-word {
+    color: #fff !important;
+    font-size: 19px !important;
+  }
+  .site-header .nav-wrap > nav {
+    position: static !important;
+    display: flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: max-content !important;
+    min-width: 330px !important;
+    height: 44px !important;
+    margin: 0 !important;
+    padding: 5px !important;
+    border-radius: 999px !important;
+    background: #1a1a1a !important;
+    transform: none !important;
+    white-space: nowrap !important;
+  }
+  .site-header .nav-wrap > nav .nav-tab {
+    min-height: 34px !important;
+    padding: 0 17px !important;
+    white-space: nowrap !important;
+  }
+  .site-header .nav-wrap > .nav-cta,
+  .site-header .nav-wrap > .mobile-menu-toggle {
+    display: none !important;
+  }
+}
+
+/* Homepage hero only: soft white/pink layered waves and a small top-left curve. */
+.center-hero.home-hero {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(233, 43, 80, .045), transparent 34%),
+    linear-gradient(180deg, #fff 0%, #fff 56%, #fff8fa 100%) !important;
+}
+.home-hero > .home-hero-art {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
+}
+.home-hero-waves {
+  position: absolute !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 240px !important;
+  opacity: .96 !important;
+}
+.home-hero-corner {
+  position: absolute !important;
+  top: -8px !important;
+  left: -10px !important;
+  display: block !important;
+  width: 220px !important;
+  height: 122px !important;
+  opacity: .82 !important;
+}
+.home-hero > *:not(.home-hero-art) {
+  position: relative !important;
+  z-index: 1 !important;
+}
+@media (max-width: 760px) {
+  .home-hero-waves {
+    height: 148px !important;
+    opacity: .82 !important;
+  }
+  .home-hero-corner {
+    top: -5px !important;
+    left: -8px !important;
+    width: 150px !important;
+    height: 86px !important;
+    opacity: .7 !important;
+  }
+}
