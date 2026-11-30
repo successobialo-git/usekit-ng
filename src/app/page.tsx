@@ -74,6 +74,19 @@ export default function Home(){
  const filtered=ordered.filter(t=>toolControls[t!.slug]!==false&&(t!.name+" "+t!.short+" "+t!.category).toLowerCase().includes(query.toLowerCase()));
  return <main className="site-shell">
   <section className="center-hero home-hero">
+    <div className="home-hero-art" aria-hidden="true">
+      <svg className="home-hero-waves" viewBox="0 0 1440 320" preserveAspectRatio="none" focusable="false">
+        <path d="M0 126C166 91 314 96 470 129C626 162 755 183 913 155C1092 123 1258 93 1440 117V320H0V126Z" fill="#fff"/>
+        <path d="M0 167C172 130 330 140 500 172C681 207 824 218 1000 187C1175 156 1304 135 1440 150V320H0V167Z" fill="#f9e6eb" opacity=".62"/>
+        <path d="M0 198C176 170 347 173 530 204C718 235 894 244 1062 219C1220 195 1336 181 1440 193V320H0V198Z" fill="#fff" opacity=".94"/>
+        <path d="M0 207C190 180 380 192 560 219C742 246 920 255 1090 232C1250 210 1360 204 1440 214" fill="none" stroke="#e92b50" strokeOpacity=".13" strokeWidth="2"/>
+      </svg>
+      <svg className="home-hero-corner" viewBox="0 0 320 170" preserveAspectRatio="none" focusable="false">
+        <path d="M0 0H320C273 24 254 67 213 88C168 111 119 108 75 127C44 141 22 156 0 170V0Z" fill="#fbe7ec" opacity=".72"/>
+        <path d="M0 120C50 92 94 86 142 76C193 65 234 42 266 12" fill="none" stroke="#e92b50" strokeOpacity=".10" strokeWidth="2"/>
+        <path d="M0 145C52 117 100 111 149 100C207 87 251 60 284 28" fill="none" stroke="#fff" strokeOpacity=".95" strokeWidth="5"/>
+      </svg>
+    </div>
     <h1 className="hero-title-desktop"><span className="hero-line-one">Make everyday work</span><span className="hero-typing-line">feel easier <em className="hero-changing">{typed}<span className="type-cursor">|</span></em>.</span></h1><h1 className="hero-title-mobile"><span>Make everyday</span><span>work feel easier</span><span className="hero-mobile-typing"><em className="hero-changing">{typed}<span className="type-cursor">|</span></em>.</span></h1>
     <p><span className="hero-description-desktop">Create invoices and quotations, build a stronger CV, compress images and PDFs, make QR codes and more, all with simple tools designed to help you get things done.</span><span className="hero-description-mobile">Create invoices and quotations, build a stronger CV, compress images and PDFs, and make QR codes.</span></p>
     <div className="center-actions"><a className="button-blue hero-primary" href="/workspace">Get started for free <span><ArrowRight size={19} strokeWidth={3}/></span></a><a className="quiet-link" href="#toolkit">Explore tools</a></div>
