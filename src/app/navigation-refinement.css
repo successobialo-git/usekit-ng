@@ -743,3 +743,134 @@ input[type=range]::-webkit-progress-value{background:#e92b50!important}
 .quick-tools .quick-tools-heading h2 em {
   color: #e92b50 !important;
 }
+
+
+/* Desktop header: independent dark logo and navigation tabs with matching outer margins. */
+@media (min-width: 761px) {
+  .site-header {
+    height: 72px !important;
+    padding: 0 clamp(18px, 5vw, 72px) !important;
+    background: #fff !important;
+  }
+  .site-header .nav-wrap {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 20px !important;
+    width: 100% !important;
+    max-width: 1240px !important;
+    height: 72px !important;
+    min-height: 72px !important;
+    margin: 0 auto !important;
+    padding: 0 24px !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  .site-header .nav-wrap > .brand {
+    position: static !important;
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 9px !important;
+    width: max-content !important;
+    min-width: max-content !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    margin: 0 !important;
+    padding: 0 16px !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    background: #1a1a1a !important;
+    transform: none !important;
+  }
+  .site-header .nav-wrap > .brand img {
+    flex: 0 0 28px !important;
+    width: 28px !important;
+    height: 28px !important;
+  }
+  .site-header .nav-wrap > .brand .brand-word {
+    color: #fff !important;
+    font-size: 19px !important;
+  }
+  .site-header .nav-wrap > nav {
+    position: static !important;
+    display: flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: max-content !important;
+    min-width: 330px !important;
+    height: 44px !important;
+    margin: 0 !important;
+    padding: 5px !important;
+    border-radius: 999px !important;
+    background: #1a1a1a !important;
+    transform: none !important;
+    white-space: nowrap !important;
+  }
+  .site-header .nav-wrap > nav .nav-tab {
+    min-height: 34px !important;
+    padding: 0 17px !important;
+    white-space: nowrap !important;
+  }
+  .site-header .nav-wrap > .nav-cta,
+  .site-header .nav-wrap > .mobile-menu-toggle {
+    display: none !important;
+  }
+}
+
+/* Homepage hero only: soft white/pink layered waves and a small top-left curve. */
+.center-hero.home-hero {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(233, 43, 80, .045), transparent 34%),
+    linear-gradient(180deg, #fff 0%, #fff 56%, #fff8fa 100%) !important;
+}
+.home-hero > .home-hero-art {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
+}
+.home-hero-waves {
+  position: absolute !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 240px !important;
+  opacity: .96 !important;
+}
+.home-hero-corner {
+  position: absolute !important;
+  top: -14px !important;
+  left: -16px !important;
+  display: block !important;
+  width: 290px !important;
+  height: 154px !important;
+  opacity: .66 !important;
+}
+.home-hero > *:not(.home-hero-art) {
+  position: relative !important;
+  z-index: 1 !important;
+}
+@media (max-width: 760px) {
+  .home-hero-waves {
+    height: 148px !important;
+    opacity: .82 !important;
+  }
+  .home-hero-corner {
+    top: -8px !important;
+    left: -12px !important;
+    width: 160px !important;
+    height: 92px !important;
+    opacity: .48 !important;
+  }
+}
