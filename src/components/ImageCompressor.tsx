@@ -49,10 +49,6 @@ export default function ImageCompressor(){
    return {name:source.name.replace(/\.[^.]+$/,"")+"."+ext,url,size:best.size,original:source.size,targetMet:best.size<=targetBytes};
   }finally{bitmap.close();}
  }
-  bitmap.close();if(!best)throw new Error("Could not compress "+source.name);
-  const url=makeObjectUrl(best),ext=format==="image/jpeg"?"jpg":format==="image/webp"?"webp":"png";
-  return {name:source.name.replace(/\.[^.]+$/,"")+"."+ext,url,size:best.size,original:source.size,targetMet:best.size<=targetBytes};
- }
  async function compressImages(){if(!imageFiles.length||!Number.isFinite(targetBytes)||targetBytes<=0){setNotice("Enter a valid target size greater than zero.");return;}clearOutputs();setBusy(true);setNotice("Compressing "+imageFiles.length+" image"+(imageFiles.length===1?"":"s")+" in your browser…");
   const results:ImageOutput[]=[];try{for(const f of imageFiles)results.push(await compressOne(f));setImageOutputs(results);const missed=results.filter(x=>!x.targetMet).length;setNotice(results.length+" image"+(results.length===1?"":"s")+" processed. "+(missed?missed+" could not reach the requested size; the closest result is ready.":"All images reached the requested size."));void logToolUse("image_compressor");}
   catch(e){results.forEach(x=>URL.revokeObjectURL(x.url));setNotice(e instanceof Error?e.message:"Image compression failed.");}finally{setBusy(false);}
