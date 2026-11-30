@@ -25,6 +25,7 @@ export default function ImageCompressor(){
  const imageInput=useRef<HTMLInputElement>(null),pdfInput=useRef<HTMLInputElement>(null),ownedUrls=useRef<string[]>([]);
  const targetBytes=bytes(Number(target),unit);
  useEffect(()=>()=>{ownedUrls.current.forEach(url=>URL.revokeObjectURL(url));},[]);
+ useEffect(()=>{if(!pdfUrl)return;return()=>URL.revokeObjectURL(pdfUrl);},[pdfUrl]);
  function makeObjectUrl(blob:Blob){const url=URL.createObjectURL(blob);ownedUrls.current.push(url);return url;}
 
  function clearOutputs(){imageOutputs.forEach(x=>URL.revokeObjectURL(x.url));setImageOutputs([]);if(pdfUrl)URL.revokeObjectURL(pdfUrl);setPdfUrl("");setPdfSize(0);setShowImagePreview(false);setShowPdfPreview(false);setNotice("");}
@@ -33,14 +34,21 @@ export default function ImageCompressor(){
 
  async function encodeCanvas(canvas:HTMLCanvasElement,mime:ImageFormat,q:number){return new Promise<Blob>((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error("This browser could not encode the image.")),mime,q));}
  async function compressOne(source:File):Promise<ImageOutput>{
-  const bitmap=await createImageBitmap(source);const maxW=Number(width)>0?Number(width):bitmap.width,maxH=Number(height)>0?Number(height):bitmap.height;
-  const initialScale=Math.min(1,maxW/bitmap.width,maxH/bitmap.height);let best:Blob|null=null;
-  const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");if(!ctx)throw new Error("Image processing is unavailable in this browser.");
-  const qualities=format==="image/png"?[1]:Array.from(new Set([quality,.76,.66,.56,.46,.36,.26,.18,.12].filter(q=>q<=quality))).sort((a,b)=>b-a);
-  const scales=[1,.92,.84,.76,.68,.60,.52,.44,.36,.30,.24,.18,.14,.10].map(x=>x*initialScale);
-  outer:for(const s of scales){canvas.width=Math.max(1,Math.round(bitmap.width*s));canvas.height=Math.max(1,Math.round(bitmap.height*s));ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
-   for(const q of qualities){const blob=await encodeCanvas(canvas,format,q);if(!best||Math.abs(blob.size-targetBytes)<Math.abs(best.size-targetBytes))best=blob;if(blob.size<=targetBytes){best=blob;break outer;}}
-  }
+  const bitmap=await createImageBitmap(source);
+  try{
+   const maxW=Number(width)>0?Number(width):bitmap.width,maxH=Number(height)>0?Number(height):bitmap.height;
+   const initialScale=Math.min(1,maxW/bitmap.width,maxH/bitmap.height);let best:Blob|null=null;
+   const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");if(!ctx)throw new Error("Image processing is unavailable in this browser.");
+   const qualities=format==="image/png"?[1]:Array.from(new Set([quality,.76,.66,.56,.46,.36,.26,.18,.12].filter(q=>q<=quality))).sort((a,b)=>b-a);
+   const scales=[1,.92,.84,.76,.68,.60,.52,.44,.36,.30,.24,.18,.14,.10].map(x=>x*initialScale);
+   outer:for(const s of scales){canvas.width=Math.max(1,Math.round(bitmap.width*s));canvas.height=Math.max(1,Math.round(bitmap.height*s));ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
+    for(const q of qualities){const blob=await encodeCanvas(canvas,format,q);if(!best||Math.abs(blob.size-targetBytes)<Math.abs(best.size-targetBytes))best=blob;if(blob.size<=targetBytes){best=blob;break outer;}}
+   }
+   if(!best)throw new Error("Could not compress "+source.name);
+   const url=makeObjectUrl(best),ext=format==="image/jpeg"?"jpg":format==="image/webp"?"webp":"png";
+   return {name:source.name.replace(/\.[^.]+$/,"")+"."+ext,url,size:best.size,original:source.size,targetMet:best.size<=targetBytes};
+  }finally{bitmap.close();}
+ }
   bitmap.close();if(!best)throw new Error("Could not compress "+source.name);
   const url=makeObjectUrl(best),ext=format==="image/jpeg"?"jpg":format==="image/webp"?"webp":"png";
   return {name:source.name.replace(/\.[^.]+$/,"")+"."+ext,url,size:best.size,original:source.size,targetMet:best.size<=targetBytes};
@@ -92,7 +100,7 @@ export default function ImageCompressor(){
      {pdfUrl&&pdfFile&&<div className="pdf-result-panel"><div><span>ORIGINAL</span><strong>{pretty(pdfFile.size)}</strong></div><div><span>COMPRESSED</span><strong>{pretty(pdfSize)}</strong></div><div><span>SIZE SAVED</span><strong>{saved.toFixed(1)}%</strong></div><button type="button" className="uk-preview-trigger" onClick={()=>setShowPdfPreview(true)}>Preview compressed PDF</button><a className="document-next" href={pdfUrl} download={pdfFile.name.replace(/\.pdf$/i,"")+"_compressed.pdf"}>Download compressed PDF</a></div>}
      <p className="document-hint">PDF pages are rebuilt as optimised images. This can greatly reduce size, but text in the resulting PDF will no longer be selectable or searchable.</p>
     </div><aside className="qr-live-preview"><span className="document-eyebrow">PDF COMPRESSION</span><div className="quick-empty"><strong>{pdfFile?pdfFile.name:"Your PDF result appears here"}</strong><span>{pdfFile?"Original: "+pretty(pdfFile.size):"Drop a PDF or browse to choose one."}</span>{pdfUrl&&<span>Compressed: {pretty(pdfSize)} · {saved.toFixed(1)}% saved</span>}</div><p>PDF processing is performed in your browser. No file is sent to a server.</p></aside>
-   {showPdfPreview&&pdfUrl&&<div className="uk-image-preview-overlay" role="dialog" aria-modal="true"><div className="uk-pdf-preview-shell"><div className="uk-document-preview-head"><strong>Compressed PDF preview</strong><button type="button" onClick={()=>setShowPdfPreview(false)}>Close preview</button></div><iframe src={pdfUrl} title="Compressed PDF preview"/><a className="document-next" href={pdfUrl} download={pdfFile?.name.replace(/\\.pdf$/i,"")+"_compressed.pdf"}>Download this PDF</a></div></div>}
+   {showPdfPreview&&pdfUrl&&<div className="uk-image-preview-overlay" role="dialog" aria-modal="true"><div className="uk-pdf-preview-shell"><div className="uk-document-preview-head"><strong>Compressed PDF preview</strong><button type="button" onClick={()=>setShowPdfPreview(false)}>Close preview</button></div><iframe src={pdfUrl} title="Compressed PDF preview"/><a className="document-next" href={pdfUrl} download={pdfFile?.name.replace(/\.pdf$/i,"")+"_compressed.pdf"}>Download this PDF</a></div></div>}
    </div>}
    <AdSenseUnit placement="tool"/><AdSenseUnit placement="tool"/><AdSenseUnit placement="tool"/>
    <div className="tool-promo"><div><span>USEKIT / EVERYDAY TOOLS</span><h2>More useful tools, less everyday friction.</h2><p>Explore free tools built for Nigerian businesses and everyday tasks.</p></div><Link href="/workspace">Explore all tools</Link></div>
