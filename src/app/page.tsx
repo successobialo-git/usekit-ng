@@ -82,8 +82,8 @@ export default function Home(){
         <path d="M0 207C190 180 380 192 560 219C742 246 920 255 1090 232C1250 210 1360 204 1440 214" fill="none" stroke="#e92b50" strokeOpacity=".13" strokeWidth="2"/>
       </svg>
       <svg className="home-hero-corner" viewBox="0 0 320 170" preserveAspectRatio="none" focusable="false">
-        <path d="M0 0H320C273 24 254 67 213 88C168 111 119 108 75 127C44 141 22 156 0 170V0Z" fill="#fbe7ec" opacity=".72"/>
-        <path d="M0 120C50 92 94 86 142 76C193 65 234 42 266 12" fill="none" stroke="#e92b50" strokeOpacity=".10" strokeWidth="2"/>
+        <path d="M0 0H320C273 24 254 67 213 88C168 111 119 108 75 127C44 141 22 156 0 170V0Z" fill="#f8dbe2" opacity=".82"/>
+        <path d="M0 120C50 92 94 86 142 76C193 65 234 42 266 12" fill="none" stroke="#e92b50" strokeOpacity=".14" strokeWidth="2"/>
         <path d="M0 145C52 117 100 111 149 100C207 87 251 60 284 28" fill="none" stroke="#fff" strokeOpacity=".95" strokeWidth="5"/>
       </svg>
     </div>
